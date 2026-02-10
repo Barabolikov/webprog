@@ -10,7 +10,24 @@
 
 <body class="container">
     <h1>Робота з масивами </h1>
+    <?php
+    $cars = array("Volvo", "BMW", "Toyota");
+
+    for ($i=0; $i<count($cars);$i++){
+        echo ($cars[$i]."<br>");
+    }
+
+    foreach ($cars as $car) {
+        echo ($car."<br>");
+    }
+    //ассоціатиний масив
+
+    $student = array("Maks"=>"22", "Volodimir"=>"12", "Petr"=>"33");
+     foreach ($student as $st => $st_value) {
+         echo ("<br> Key-".$st." Value-".$st_value);
+     }
 
 
+   ?>
 </body>
 </html>
