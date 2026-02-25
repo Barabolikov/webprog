@@ -9,36 +9,7 @@
 </head>
 
 <body class="container">
-    <h1>Робота з функціями</h1>
     <?php
-    function hello()
-    {
-        echo "Привіт";
-    }
-    hello();
-
-    function helloPerson($name)
-    {
-        echo ("<br> Привіт-".$name);
-    }
-
-    helloPerson("Група - 731");
-
-    function helloPers($name="Student")
-    {
-        echo ("<br> Привіт-".$name);
-    }
-
-    helloPers();
-    helloPers("Реальне ім'я");
-
-    function dopName($name)
-    {
-        $dn=$name." Довопнено";
-        return $dn;
-    }
-
-    echo (dopName("<br> Кирило"));
 
    ?>
 </body>

@@ -1,20 +1,31 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Стартова сторінка</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
-</head>
 
-<body>
-    <h4>Підрахунок суми чисел </h4>
-   <form action="rozr.php" method="get">
-       <input type="text" placeholder="Введи х" name="x">
-       <input type="text" placeholder="Введи y" name="y">
-       <input type="submit" value="Порахувати">
-   </form>
+   <?php
+   include "header.php";
+   include "config.php";
+   $severname="localhost";
+   $username="root";
+   $password="";
+   $dbname="vpr";
 
-</body>
-</html>
+   $conn = new mysqli($severname, $username, $password, $dbname);
+   if ($conn->connect_error) {
+       echo "Конект до бази не вдалий";
+   } else {
+       echo "Конект успішний";
+   }
+
+   $sql = "SELECT * FROM products";
+   $result = $conn->query($sql);
+   if ($result->num_rows > 0) {
+       echo '<div class=row>';
+       while ($row=$result->fetch_assoc()){
+           echo '<div class="col-2">'. $row['id'] . '</div>';
+           echo '<div class="col-4">'. $row['name'] . '</div>';
+           echo '<div class="col-4">'. $row['description'] . '</div>';
+           echo '<div class="col-2">'. $row['price'] . '</div>';
+       }
+       echo '</div>';
+   } else {echo "Записи  в таблиці відсутні";}
+    $conn->close();
+    include "footer.php";
+   ?>
