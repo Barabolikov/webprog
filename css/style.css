@@ -4,3 +4,12 @@ header.p-3.text-bg-dark, .foot {
 .col-md-4.d-flex.align-items-center {
     color: white;
 }
+body {
+    min-height: 700px;
+}
+.rit {
+    text-align: right;
+}
+.btn {
+    margin: 2px;
+}
