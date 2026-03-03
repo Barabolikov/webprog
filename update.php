@@ -8,7 +8,7 @@ require 'config.php';
 if (!$id) { die("Товар не знайдено."); }
   $sql2 = "SELECT * FROM products WHERE id =". $id;
   $stmt=$conn->query($sql2);
-  $product = $stmt->fetch();
+  $product = $stmt->fetch_assoc();
 
 $errors = [];
 
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         // Підготовлений запит для безпечної вставки
-        $sql = "INSERT INTO products (id, name, description, image, count, price, created_at, updated_at, category_id) VALUES (NULL, '$name', '$description', NULL, NULL, $price, NULL, NULL, NULL)";
+        $sql = "UPDATE products SET name='$name', description='$description', price=$price WHERE id=$id";
         $stmt = $conn->query($sql);
 
 
@@ -46,15 +46,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form method="POST" class="w-50">
         <div class="mb-3">
             <label class="form-label">Назва товару</label>
-            <input type="text" name="name" class="form-control" value="<?= htmlspecialchars($name ?? '') ?>">
+            <input type="text" name="name" class="form-control" value="<?= htmlspecialchars($product['name'] ?? '') ?>">
         </div>
         <div class="mb-3">
             <label class="form-label">Ціна (грн)</label>
-            <input type="number" step="0.01" name="price" class="form-control" value="<?= htmlspecialchars($price?? '') ?>">
+            <input type="number" step="0.01" name="price" class="form-control" value="<?= htmlspecialchars($product['price'] ?? '') ?>">
         </div>
         <div class="mb-3">
             <label class="form-label">Опис</label>
-            <textarea name="description" class="form-control" rows="3"><?= htmlspecialchars($description?? '') ?></textarea>
+            <textarea name="description" class="form-control" rows="3"><?= htmlspecialchars($product['description'] ?? '') ?></textarea>
         </div>
         <button type="submit" class="btn btn-success">Зберегти товар</button>
     </form>

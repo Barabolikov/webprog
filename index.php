@@ -21,7 +21,7 @@
               <a href="update.php?id=<?= $product['id'] ?>" class="btn btn-info">Ред.</a>
             </div>
            <div class="col-1">
-               <form action="delete.php" class="" method="post" onsubmit="return confirm('Ви впевнені у видаленні товару?');">
+               <form action="delete.php?id=<?= $product['id'] ?>" class="" method="post" onsubmit="return confirm('Ви впевнені у видаленні товару?');">
                    <input type="hidden" name="id" value="<?= $product['id'] ?>">
                    <button type="submit" class="btn btn-danger ">Del</button>
                </form>
