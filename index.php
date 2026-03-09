@@ -13,8 +13,9 @@
        echo '<div class="row container">';
        while ($product=$result->fetch_assoc()){
            echo '<div class="col-2">'. $product['id'] . '</div>';
-           echo '<div class="col-2">'. $product['name'] . '</div>';
-           echo '<div class="col-4">'. $product['description'] . '</div>';
+           echo '<div class="col-2">'. $product['name'] . '</div>';?>
+           <div class="col-2">  <img src="images/<?= htmlspecialchars($product['image']) ?>" class="card-img-top" style="height: 100px; object-fit: cover;"></div>
+           <?php echo '<div class="col-2">'. $product['description'] . '</div>';
            echo '<div class="col-2">'. $product['price'] . '</div>';
            ?>
             <div class="col-1">
